@@ -3,6 +3,7 @@
 namespace App\Services;
 use App\Models\Produit;
 use App\DTOs\Produit\CreateProduitDTO;
+use App\DTOs\Produit\UpdateProduitDTO;
 class ProduitService
 {
     /**
@@ -18,4 +19,15 @@ class ProduitService
         { 
           return Produit::create($dto->toArray());
            }
+
+           public function update(int $id, UpdateProduitDTO $dto): Produit 
+           {
+             $produit = $this->getById($id);
+              $produit->update($dto->toArray());
+               return $produit->refresh(); 
+               }
+public function delete(int $id): void {
+   $produit = $this->getById($id);
+    $produit->delete(); 
+    }
 }
